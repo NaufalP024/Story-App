@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story Map App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="/favicon-192x192.png" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+
+</head>
+
+<body>
+  <header class="appbar" style="z-index: 100;">
+    <h1>🗺️ Story Map</h1>
+    <button id="drawer-button" aria-label="Buka menu navigasi">☰</button>
+    <nav id="navigation-drawer" class="nav">
+      <a href="#/" class="nav-hover">Beranda</a>
+      <a href="#/add" class="nav-hover">Tambah Cerita</a>
+      <a href="#/about" class="nav-hover">Tentang</a>
+      <a href="#/login" id="loginLink">Login</a>
+      <button id="logoutButton">Logout</button>
+      <!-- <button id="push-toggle">Aktifkan Notifikasi</button>
+      <p id="push-status"></p> -->
+    </nav>
+  </header>
+  <a href="#main-content" class="skip-link">Lewati ke Konten Utama</a>
+
+  <main id="main-content" tabindex="-1"></main>
+
+  <footer>
+    <p>© 2025 Story Map ASAH</p>
+  </footer>
+
+  <script src="app.bundle.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const drawerButton = document.getElementById("drawer-button");
+      const nav = document.getElementById("navigation-drawer");
+
+      if (drawerButton && nav) {
+        drawerButton.addEventListener("click", (e) => {
+          e.stopPropagation();
+          nav.classList.toggle("open");
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!nav.contains(e.target) && !drawerButton.contains(e.target)) {
+            nav.classList.remove("open");
+          }
+        });
+
+        nav.querySelectorAll("a, button").forEach((item) => {
+          item.addEventListener("click", () => {
+            nav.classList.remove("open");
+          });
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>
